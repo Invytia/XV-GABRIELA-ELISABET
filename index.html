@@ -33,8 +33,8 @@ body.on .music-btn{opacity:1;visibility:visible}
 #env.out{opacity:0;visibility:hidden;pointer-events:none}
 .env-top{text-align:center;margin-bottom:46px;animation:fl 4s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-6px)}}
-.env-tag{font-family:'Cinzel',serif;font-size:13px;letter-spacing:8px;text-transform:uppercase;font-weight:600;background:rgba(251,239,241,.8);padding:5px 15px}
-.env-name{font-family:'Pinyon Script',cursive;font-size:64px;color:var(--rose-deep);line-height:1.15;text-shadow:2px 2px 10px #fff;padding:0 10px}
+.env-tag{font-family:'Cinzel',serif;font-size:13px;letter-spacing:8px;text-transform:uppercase;font-weight:600;padding:5px 15px}
+.env-name{font-family:'Pinyon Script',cursive;font-size:clamp(44px,15vw,64px);color:var(--rose-deep);line-height:1.15;text-shadow:2px 2px 10px #fff;padding:0 10px}
 .env-w{position:relative;cursor:pointer;transition:transform .6s var(--ease)}
 .env-w:hover{transform:translateY(-8px)}
 .envelope{position:relative;width:320px;height:210px;background:#fff;box-shadow:0 15px 35px rgba(181,84,110,.25);border:1px solid rgba(0,0,0,.05)}
@@ -42,9 +42,11 @@ body.on .music-btn{opacity:1;visibility:visible}
 .envelope::after{content:'';position:absolute;top:0;left:0;border-left:160px solid #fff;border-top:105px solid transparent;border-bottom:105px solid #fff;z-index:2}
 .flap{position:absolute;top:0;left:0;border-left:160px solid transparent;border-right:160px solid transparent;border-top:115px solid #f6e3e7;transform-origin:top;transition:transform .9s var(--ease);z-index:4;filter:drop-shadow(0 4px 6px rgba(0,0,0,.08))}
 .env-w.open .flap{transform:rotateX(180deg);z-index:1}
-.seal{position:absolute;top:85px;left:50%;transform:translateX(-50%);width:75px;z-index:5;transition:all .5s;pointer-events:none}
+.seal{position:absolute;top:92px;left:50%;transform:translateX(-50%);width:58px;height:58px;z-index:5;transition:all .5s;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(150,70,90,.25));animation:beat 2.4s ease-in-out infinite}
+.seal svg{width:100%;height:100%;display:block}
+@keyframes beat{0%,100%{scale:1}50%{scale:1.08}}
 .env-w.open .seal{opacity:0;transform:translateX(-50%) scale(.5)}
-.hint{margin-top:38px;font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:500;background:rgba(251,239,241,.8);padding:5px 15px;animation:pu 2.5s infinite}
+.hint{margin-top:38px;font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:500;padding:5px 15px;animation:pu 2.5s infinite}
 @keyframes pu{50%{opacity:.4}}
 
 /* contenido */
@@ -61,8 +63,9 @@ body.on #main{display:flex;animation:fin 2s forwards}
   background:linear-gradient(to bottom,rgba(43,24,32,.15) 0%,rgba(251,239,241,0) 35%,rgba(251,239,241,.85) 72%,var(--bg) 88%),url('assets/1.jpg') center top/cover no-repeat,var(--rose)}
 .hero-vert{position:absolute;right:14px;top:40px;writing-mode:vertical-rl;font-family:'Cinzel',serif;font-size:11px;letter-spacing:8px;color:#fff;opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .tag{font-family:'Cinzel',serif;font-size:13px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
-.hero h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:78px;line-height:1.05;color:var(--rose-deep);text-shadow:0 2px 14px rgba(255,255,255,.9)}
-.hero h1 span{display:inline-block;opacity:0;transform:translateY(30px) rotate(6deg);filter:blur(6px);animation:ltr 1s var(--ease) forwards}
+.hero h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(54px,17vw,78px);line-height:1.05;color:var(--rose-deep);text-shadow:0 2px 14px rgba(255,255,255,.9)}
+.hero h1 .w{display:inline-block;white-space:nowrap}
+.hero h1 i{font-style:normal;display:inline-block;opacity:0;transform:translateY(30px) rotate(6deg);filter:blur(6px);animation:ltr 1s var(--ease) forwards}
 @keyframes ltr{to{opacity:1;transform:none;filter:none}}
 .hero .sub{font-family:'Cinzel',serif;font-size:22px;letter-spacing:6px;color:var(--ink);margin-top:2px}
 .scroll{margin-top:28px;width:1px;height:50px;background:linear-gradient(var(--gold),transparent);animation:sc 2s infinite}
@@ -152,8 +155,16 @@ select.inp{appearance:none;text-align-last:center;cursor:pointer}
 .ticket{width:100%;max-width:400px;margin:20px auto;background:var(--night);padding:50px 25px;position:relative;text-align:center;border:1px solid var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.2);overflow:hidden}
 .ticket::before{content:'';position:absolute;inset:12px;border:1px solid rgba(201,163,107,.35);pointer-events:none}
 
-@media(max-width:400px){.hero h1{font-size:64px}.data{font-size:28px}.envelope{width:300px;height:195px}.envelope::before,.envelope::after{border-left-width:150px;border-right-width:150px;border-top-width:97px;border-bottom-width:97px}.flap{border-left-width:150px;border-right-width:150px;border-top-width:105px}.cd div{width:64px}.env-name{font-size:52px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.hero h1 span{opacity:1;transform:none;filter:none}}
+@media(max-width:400px){.data{font-size:28px}.envelope{width:300px;height:195px}.envelope::before,.envelope::after{border-left-width:150px;border-right-width:150px;border-top-width:97px;border-bottom-width:97px}.flap{border-left-width:150px;border-right-width:150px;border-top-width:105px}.cd div{width:64px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.hero h1 i{opacity:1;transform:none;filter:none}}
+
+/* optimización móvil */
+button,a{-webkit-tap-highlight-color:transparent}
+.inp{font-size:16px}
+.cd{width:100%;max-width:340px;gap:8px}.cd div{flex:1;width:auto;max-width:70px}
+@media(max-width:420px){.sec{padding:50px 16px}.map{height:230px}.ticket{padding:40px 18px}.title{letter-spacing:3px;font-size:12px}.it b{min-width:78px;font-size:14px}.it p{font-size:20px}.serif{font-size:20px}.script{font-size:44px}.btn{padding:15px 22px;letter-spacing:2px}.music-btn{bottom:16px;right:16px}.pal{gap:12px}.hero{padding-bottom:40px}.hero .sub{font-size:18px;letter-spacing:4px}}
+@media(max-width:360px){.env-w{scale:.85}}
+@media(max-height:650px){.env-w{scale:.8}.env-top{margin-bottom:22px}.hint{margin-top:22px}}
 </style>
 </head>
 <body>
@@ -173,7 +184,7 @@ select.inp{appearance:none;text-align-last:center;cursor:pointer}
   </div>
   <div class="env-w" onclick="openEnv()">
     <div class="flap"></div>
-    <img src="assets/sello.png" alt="" class="seal">
+    <div class="seal"><svg viewBox="0 0 24 24"><path d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.58L12 21.2z" fill="#C97A8E"/></svg></div>
     <div class="envelope"></div>
   </div>
   <div class="hint">Tocar para abrir</div>
@@ -183,7 +194,6 @@ select.inp{appearance:none;text-align-last:center;cursor:pointer}
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-vert">열다섯 번째 생일</div>
     <div class="rv up d1 tag">Mis XV Años</div>
     <h1 id="hname" aria-label="Gabriela Elisabet">Gabriela Elisabet</h1>
     <div class="rv up d3 sub">28 · 12 · 2026</div>
@@ -209,7 +219,7 @@ select.inp{appearance:none;text-align-last:center;cursor:pointer}
   <!-- FECHA, CUENTA ATRÁS, CALENDARIO -->
   <section class="sec alt">
     <div class="rv up d1 title">Será un honor contar con tu presencia el</div>
-    <div class="rv up d2 data shimmer" style="font-size:44px;font-weight:600">28 de Diciembre</div>
+    <div class="rv up d2 data shimmer" style="font-size:clamp(32px,11vw,44px);font-weight:600">28 de Diciembre</div>
     <div class="rv up d3 data" style="font-size:26px;color:var(--gold);letter-spacing:3px">2026</div>
 
     <div class="rv zoom d3 cd" id="cd">
@@ -369,7 +379,7 @@ function openEnv(){
 
 /* --- NOMBRE LETRA POR LETRA --- */
 const hn=document.getElementById('hname');
-hn.innerHTML=[...hn.textContent].map((c,i)=>`<span style="animation-delay:${1.2+i*.09}s">${c===' '?'&nbsp;':c}</span>`).join('');
+let li=0;hn.innerHTML=hn.textContent.split(' ').map(w=>'<span class="w">'+[...w].map(c=>`<i style="animation-delay:${1.2+(li++)*.09}s">${c}</i>`).join('')+'</span>').join(' ');
 
 /* --- REVEAL AL HACER SCROLL --- */
 function watch(){
@@ -381,8 +391,8 @@ function watch(){
 const sc=document.getElementById('sparkles');
 const cols=['#fff','#F3DDB0','#F7C6D2','#E8A5B5'];
 function mk(c,css){const s=document.createElement('div');s.className=c;s.style.cssText=css;sc.appendChild(s);return s}
-for(let i=0;i<90;i++)mk('sp',`left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${3+Math.random()*10}px;--d:${2+Math.random()*4}s;--dl:${Math.random()*6}s`);
-for(let i=0;i<45;i++)mk('gl',`left:${Math.random()*100}%;--s:${3+Math.random()*5}px;--c:${cols[i%4]};--d:${7+Math.random()*9}s;--dl:${-Math.random()*14}s;--x:${(Math.random()-.5)*120}px`);
+const M=innerWidth<600;for(let i=0;i<(M?45:90);i++)mk('sp',`left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${3+Math.random()*10}px;--d:${2+Math.random()*4}s;--dl:${Math.random()*6}s`);
+for(let i=0;i<(M?22:45);i++)mk('gl',`left:${Math.random()*100}%;--s:${3+Math.random()*5}px;--c:${cols[i%4]};--d:${7+Math.random()*9}s;--dl:${-Math.random()*14}s;--x:${(Math.random()-.5)*120}px`);
 function burst(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,r=30+Math.random()*90;const b=mk('bs',`left:${x}px;top:${y}px;--s:${4+Math.random()*7}px;--c:${cols[i%4]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`);setTimeout(()=>b.remove(),1200)}}
 let lt=0;
 addEventListener('pointermove',e=>{const n=Date.now();if(n-lt>70){lt=n;burst(e.clientX,e.clientY,2)}});
