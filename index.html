@@ -176,7 +176,7 @@ body.on #main{display:flex;animation:fin 2s forwards}
 textarea.inp{resize:vertical;min-height:80px}
 select.inp{appearance:none;text-align-last:center;cursor:pointer}
 
-/* pase nominal */
+/* pase */
 .pass-wrap{width:100%;display:none;flex-direction:column;align-items:center;margin-bottom:54px}
 .pass{width:100%;max-width:380px;margin:20px auto 0;position:relative;color:#fff;text-align:center;
   background:radial-gradient(circle at 50% 0%,rgba(181,84,110,.35),transparent 60%),linear-gradient(160deg,#3a2230,var(--night) 60%,#1f1118);
@@ -358,7 +358,6 @@ button,a{-webkit-tap-highlight-color:transparent}
           <circle cx="32" cy="29" r=".9" fill="#C9A36B" stroke="none"/>
           <circle cx="32" cy="36" r=".9" fill="#C9A36B" stroke="none"/>
           <path d="M40 60H47" opacity=".7"/>
-          <path d="M11 73L9 16M53 73L55 16" opacity="0"/>
         </svg>
         <figcaption>Traje de gala</figcaption>
       </figure>
@@ -420,7 +419,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   <!-- PASE + RSVP -->
   <section class="sec alt">
 
-    <!-- Pase nominal (solo aparece con ?id=n válido) -->
+    <!-- Pase (solo aparece con ?id=n válido o ?p=n) -->
     <div id="pases" class="pass-wrap">
       <div class="rv up d1 title">Tu Pase de Acceso</div>
       <div class="rv zoom d2 pass">
@@ -438,9 +437,10 @@ button,a{-webkit-tap-highlight-color:transparent}
             <div class="box">
               <div class="p-lbl" style="margin-bottom:4px">Pases</div>
               <div id="t-count" class="p-cnt shimmer">0</div>
+              <div class="p-lbl" id="t-date1" style="display:none;margin:12px 0 0;letter-spacing:3px">28 · 12 · 2026</div>
             </div>
-            <div class="p-sep"></div>
-            <div class="box">
+            <div class="p-sep" id="t-sep"></div>
+            <div class="box" id="t-box2">
               <div class="p-lbl" style="margin-bottom:10px">Pase No.</div>
               <div class="p-num" id="t-id">001</div>
               <div class="p-lbl" style="margin:12px 0 0;letter-spacing:3px">28 · 12 · 2026</div>
@@ -542,26 +542,39 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 
-/* --- PASES NOMINALES ---
-   Lista: id -> [nombre de familia/invitado, número de pases]
-   Uso:  https://invytia.github.io/XV-GABRIELA-ELISABET/?id=5
-   Sin ?id= (o con un id que no existe) no se muestra el pase y el RSVP
-   permite elegir hasta 10 personas. */
+/* --- PASES ---
+   Nominal:  https://invytia.github.io/XV-GABRIELA-ELISABET/?id=5
+             (id -> [nombre de familia/invitado, número de pases])
+   Numerado sin nombre: https://invytia.github.io/XV-GABRIELA-ELISABET/?p=4
+             (muestra solo el número de personas; el invitado escribe su nombre en el RSVP).
+   Si vienen los dos, manda ?id=. Sin ninguno (o con id inexistente) no se
+   muestra el pase y el RSVP permite elegir hasta 10 personas. */
 const GUESTS={"1":["Estela Saguilan y Alejandra",2],"2":["Fam. Escamilla Valenzuela",3],"3":["Fam. Saguilan Silva",2],"4":["Fam. Saguilan Alayola",4],"5":["Tío Héctor Saguilan y Tía Kassandra Méndez",2],"6":["Fam. Basulto Silva",4],"7":["Fam. Díaz Saguilan",3],"8":["Fam. Aguilar Saguilan",5],"9":["Fam. Saguilan Pérez",3],"10":["Tía Ignacia Saguilan",2],"11":["Fam. Saguilan Cervantes",4],"12":["Fam. Saguilan Díaz",3],"13":["Tía Patricia y Gerardo Medina",2],"14":["Fam. Saguilan Ríos",3],"15":["Fam. Basulto García",2],"16":["Tío Roger Eduardo",1],"17":["Fam. Contreras Yañez",3],"18":["Tía Cleofas y Carlos De La Cruz",2],"19":["Nailea Medina y Said",2],"20":["Fam. De La Cruz Cab",3],"21":["Fam. Frías De La Cruz",4],"22":["Aldonza González y Camila De La Cruz",2],"23":["Fam. Martin Alonzo",5],"24":["Fam. Manzano García",4],"25":["Marla Puc y Diana",2],"26":["Fam. Coyoc De La Cruz",3],"27":["Fam. Rodríguez González",3],"28":["Fam. Solis Saguilan",2],"29":["Fam. García Toledo",2],"30":["Fam. Rivera Díaz",4],"31":["Fam. Sanchez Toledo",3],"32":["Fam. Gonzalez Sánchez",4],"33":["Fam. Puc Vidal",4],"34":["Esmeralda Vidal Ávila",3],"35":["Fam. Flores Novelo",3],"36":["Fam. Duran Becerra",4],"37":["Carla Ehuan",3],"38":["Fam. Cardozo Vela",3],"39":["Fam. Alayola Aguirre",4],"40":["Fam. Narvaez García",4],"41":["Tomas Cob",2],"42":["Solsi Castillo",2],"43":["Nailea Amarantha y Amayrani Carrillo",2],"44":["Fam. Contreras Cardeña",2],"45":["Profa. Yareli Vela y Familia",3],"46":["Wilmita",2],"47":["Profa. Maricela Soberanis Duran",1],"48":["Fam. Gonzalez Palacios",3],"49":["Tía Conchita y Tío Javier",2],"50":["Cecilia Puerto",3],"51":["Fam. Palencia Novelo",3],"52":["Fam. Saguilan Villanueva",3],"53":["Fam. Santana Galindo",3],"54":["Lic. Yamile Tovar",2],"55":["Abuelita Menchy",1]};
 
 const phone="529821984058";
 const q=new URLSearchParams(location.search);
 const idRaw=parseInt(q.get('id'),10);
 const guest=GUESTS[idRaw];
-const hasP=!!guest;
-const pasesN=hasP?guest[1]:10;
+const pRaw=parseInt(q.get('p'),10);
+const named=!!guest;                                    // pase nominal (?id=)
+const numbered=!named&&Number.isInteger(pRaw)&&pRaw>=1; // pase solo numerado (?p=)
+const hasP=named||numbered;
+const pasesN=named?guest[1]:numbered?Math.min(pRaw,50):10;
 
 if(hasP){
   document.getElementById('pases').style.display='flex';
-  document.getElementById('t-name').textContent=guest[0];
   document.getElementById('t-count').textContent=pasesN;
+}
+if(named){
+  document.getElementById('t-name').textContent=guest[0];
   document.getElementById('t-id').textContent=String(idRaw).padStart(3,'0');
   const r=document.getElementById('rn');r.value=guest[0];r.disabled=true;
+}
+if(numbered){
+  document.getElementById('t-name').textContent='Invitado Especial';
+  document.getElementById('t-sep').style.display='none';
+  document.getElementById('t-box2').style.display='none';
+  document.getElementById('t-date1').style.display='block';
 }
 function fitPass(){const t=document.querySelector('.pass-top'),p=document.querySelector('.pass');if(t&&p&&t.offsetHeight)p.style.setProperty('--cut',(t.offsetHeight+1)+'px')}
 if(hasP){addEventListener('resize',fitPass);addEventListener('load',fitPass);if(document.fonts)document.fonts.ready.then(fitPass);setInterval(fitPass,1500)}
@@ -579,7 +592,8 @@ function sendRSVP(){
   const n=document.getElementById('rn').value.trim(),s=rs.value,g=rg.value;
   if(!n||!s){alert("Por favor, escribe tu nombre y selecciona una opción de asistencia.");return}
   if(s==='yes'&&!g){alert("Por favor, indica cuántas personas asistirán.");return}
-  const ps=hasP?` (Pase No. ${String(idRaw).padStart(3,'0')} · ${pasesN} pase${pasesN>1?'s':''} asignado${pasesN>1?'s':''})`:'';
+  const pl=`${pasesN} pase${pasesN>1?'s':''} asignado${pasesN>1?'s':''}`;
+  const ps=named?` (Pase No. ${String(idRaw).padStart(3,'0')} · ${pl})`:numbered?` (${pl})`:'';
   const m=s==='yes'
     ?`¡Hola! Soy ${n}${ps}. Sí, confirmo con gusto mi asistencia a los XV años de Gabriela Elisabet. Seremos ${g} persona(s) en total.`
     :`¡Hola! Soy ${n}${ps}. Lamentablemente no me será posible asistir a los XV años de Gabriela Elisabet. Agradezco mucho la invitación.`;
